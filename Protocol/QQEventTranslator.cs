@@ -116,7 +116,10 @@ internal static class QQEventTranslator
                 .Where(mention => !string.IsNullOrWhiteSpace(mention.Id) && !string.IsNullOrWhiteSpace(mention.Username))
                 .GroupBy(mention => mention.Id!, StringComparer.Ordinal)
                 .ToDictionary(group => group.Key, group => group.First().Username!, StringComparer.Ordinal);
-            segments.AddRange(QQContentParser.Parse(message.Content, mentionNames));
+            if (QQForwardMapper.TryMap(message) is { } forward)
+                segments.Add(forward);
+            else
+                segments.AddRange(QQContentParser.Parse(message.Content, mentionNames));
             var selfMentionIds = new HashSet<string>(StringComparer.Ordinal);
             var mentionsBot = type == "GROUP_AT_MESSAGE_CREATE";
             if (!string.IsNullOrWhiteSpace(selfId))

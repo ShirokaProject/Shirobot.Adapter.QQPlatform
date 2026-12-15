@@ -18,6 +18,10 @@ ShiroBot 适配器生态中的一员，负责接入 QQ 官方机器人。
 
 其他成员或私聊对方撤回消息时，QQ 不提供撤回事件，机器人无法感知。
 
+接收合并转发时，官方网关下发的聊天记录会映射为 `RawSegment`（`Platform = "qq-official"`，`Kind = "forward"`）。
+插件可将 `Payload` 读取为 `IReadOnlyList<QForwardedIncomingMessage>`，按顺序获得每条记录；这不依赖原生协议的转发 ID，也不表示支持发送合并转发。
+未能解析出子消息时，仍保留原文本与事件原始数据。
+
 完整能力与事件见 [CAPABILITIES.md](./CAPABILITIES.md)，实现分层见 [ARCHITECTURE.md](./ARCHITECTURE.md)。
 
 ### [官方更新跟进](https://bot.q.qq.com/wiki/develop/api-v2/changelog.html)

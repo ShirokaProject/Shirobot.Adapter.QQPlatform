@@ -73,6 +73,9 @@ internal sealed record QQIncomingMessage
 internal sealed record QQIncomingMessageElement
 {
     [JsonPropertyName("msg_idx")] public string? MessageIndex { get; init; }
+    [JsonPropertyName("id")] public string? Id { get; init; }
+    [JsonPropertyName("author")] public QQUser? Author { get; init; }
+    [JsonPropertyName("timestamp")] public string? Timestamp { get; init; }
     [JsonPropertyName("content")] public string? Content { get; init; }
     [JsonPropertyName("attachments")] public IReadOnlyList<QQAttachment>? Attachments { get; init; }
 }
