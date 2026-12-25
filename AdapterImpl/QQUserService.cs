@@ -33,7 +33,7 @@ internal sealed class QQUserService : IUserService, IQSystemApi
         {
             UserId = userId,
             Nickname = user.Username,
-            AvatarUrl = user.Avatar,
+            AvatarUrl = Protocol.Mapping.QQIdentityMapper.NormalizeAvatarUrl(user.Avatar),
             UnionId = user.UnionOpenId,
             AllowProactiveMessage = user.AllowProactiveMessage
         };

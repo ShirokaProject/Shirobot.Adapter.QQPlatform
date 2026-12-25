@@ -97,6 +97,14 @@ public sealed class UserInfoTests
     }
 
     [Fact]
+    public void IncomingMessagesUpgradeHttpQLogoAvatarsToHttps()
+    {
+        using var json = JsonDocument.Parse("""{"id":"m","group_openid":"g","content":"hi","author":{"member_openid":"member","username":"u","avatar":"http://thirdqq.qlogo.cn/g?b=oidb&k=abc&s=0"}}""");
+        var message = Assert.IsType<MessageEvent>(QQEventTranslator.Translate(new GatewayPayload(0, json.RootElement, 1, "GROUP_MESSAGE_CREATE", null), "self"));
+        Assert.Equal("https://thirdqq.qlogo.cn/g?b=oidb&k=abc&s=0", message.Sender.AvatarUrl);
+    }
+
+    [Fact]
     public async Task GroupQueryKeepsUnionIdWithoutChangingRoutingId()
     {
         using var handler = new ChangelogHandler();
