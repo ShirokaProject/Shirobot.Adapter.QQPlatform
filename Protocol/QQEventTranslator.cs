@@ -155,7 +155,7 @@ internal static class QQEventTranslator
             }
             foreach (var attachment in message.Attachments ?? [])
                 if (QQAttachmentMapper.ToSegment(attachment) is { } resource) segments.Add(resource);
-            var sender = new User(senderId) { Name = message.Author?.Username, AvatarUrl = message.Author?.Avatar,
+            var sender = new User(senderId) { Name = message.Author?.Username, AvatarUrl = QQIdentityMapper.NormalizeAvatarUrl(message.Author?.Avatar),
                 IsBot = message.Author?.Bot ?? false };
             return new MessageEvent
             {

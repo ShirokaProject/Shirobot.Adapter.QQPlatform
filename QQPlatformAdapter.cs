@@ -112,7 +112,12 @@ public sealed class QQPlatformAdapter : IBotAdapter, IConfigurableAdapter, IConf
             if (!string.IsNullOrWhiteSpace(bot.Id))
             {
                 _selfId = bot.Id;
-                _users.Self = new User(bot.Id) { Name = bot.Username, AvatarUrl = bot.Avatar, IsBot = true };
+                _users.Self = new User(bot.Id)
+                {
+                    Name = bot.Username,
+                    AvatarUrl = Protocol.Mapping.QQIdentityMapper.NormalizeAvatarUrl(bot.Avatar),
+                    IsBot = true
+                };
             }
             Logger.Info($"QQ Official bot identity: id={bot.Id ?? "<missing>"}, " +
                 $"username={bot.Username ?? "<missing>"}, bot={bot.Bot}");
@@ -132,7 +137,7 @@ public sealed class QQPlatformAdapter : IBotAdapter, IConfigurableAdapter, IConf
         _users.Self = new User(_selfId)
         {
             Name = user.Username ?? _users.Self?.Name,
-            AvatarUrl = user.Avatar ?? _users.Self?.AvatarUrl,
+            AvatarUrl = Protocol.Mapping.QQIdentityMapper.NormalizeAvatarUrl(user.Avatar) ?? _users.Self?.AvatarUrl,
             IsBot = true
         };
         if (identityWasMissing)
