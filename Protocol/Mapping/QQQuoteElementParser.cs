@@ -41,21 +41,20 @@ internal static class QQQuoteElementParser
         if (element is null) return [];
 
         var texts = SplitBlocks(element.Content);
+        var firstSegments = element.Attachments?.Select(QQAttachmentMapper.ToSegment).OfType<MessageSegment>().ToList() ?? [];
+        if (message.MessageType == QQIncomingArkMapper.QuoteMessageType)
+            firstSegments.AddRange(QQIncomingArkMapper.FromElements(message.MessageElements, includeQuoted: true));
+
         var blocks = new List<QQQuoteBlock>(texts.Count);
         for (var i = 0; i < texts.Count; i++)
         {
             var segments = new List<MessageSegment>(QQContentParser.Parse(texts[i]));
-            if (i == 0)
-                foreach (var attachment in element.Attachments ?? [])
-                    if (QQAttachmentMapper.ToSegment(attachment) is { } resource) segments.Add(resource);
+            if (i == 0) segments.AddRange(firstSegments);
             blocks.Add(new QQQuoteBlock(texts[i], segments));
         }
-        // An attachment-only quote has no text but still describes a message.
-        if (blocks.Count == 0 && element.Attachments is { Count: > 0 })
-        {
-            var segments = element.Attachments.Select(QQAttachmentMapper.ToSegment).OfType<MessageSegment>().ToArray();
-            if (segments.Length > 0) blocks.Add(new QQQuoteBlock(string.Empty, segments));
-        }
+        // A quote with only attachments or a card still describes a message.
+        if (blocks.Count == 0 && firstSegments.Count > 0)
+            blocks.Add(new QQQuoteBlock(string.Empty, firstSegments));
         return blocks.Where(block => !block.IsEmpty).ToArray();
     }
 

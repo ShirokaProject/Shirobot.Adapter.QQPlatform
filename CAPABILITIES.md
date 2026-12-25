@@ -89,6 +89,8 @@
 
 群 @ 消息、群全量消息、单聊消息、按钮互动、好友增删、进群退群、消息接收开关、成员增减、入群申请。
 
+群聊及单聊收到的 `ark_data` 以 `RawSegment` 暴露，保留完整卡片 JSON（包括未知类型和字段）。`miniapp` 沿用 `light_app` / `QIncomingLightApp`，其余类型的 `Kind` 为 `ark_type`，`Payload` 为 `JsonElement`。`jump_url` 仅在官方事件实际下发时可用。
+
 ## 暂未实现
 
 频道管理、自定义菜单、指令面板、Webhook 事件推送。
