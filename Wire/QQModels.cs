@@ -67,6 +67,7 @@ internal sealed record QQIncomingMessage
     [JsonPropertyName("mentions")] public IReadOnlyList<QQUser>? Mentions { get; init; }
     [JsonPropertyName("message_reference")] public QQMessageReference? MessageReference { get; init; }
     [JsonPropertyName("message_type")] public int MessageType { get; init; }
+    [JsonPropertyName("ark_data")] public JsonElement ArkData { get; init; }
     [JsonPropertyName("msg_elements")] public IReadOnlyList<QQIncomingMessageElement>? MessageElements { get; init; }
 }
 
@@ -76,8 +77,11 @@ internal sealed record QQIncomingMessageElement
     [JsonPropertyName("id")] public string? Id { get; init; }
     [JsonPropertyName("author")] public QQUser? Author { get; init; }
     [JsonPropertyName("timestamp")] public string? Timestamp { get; init; }
+    [JsonPropertyName("message_type")] public int MessageType { get; init; }
     [JsonPropertyName("content")] public string? Content { get; init; }
     [JsonPropertyName("attachments")] public IReadOnlyList<QQAttachment>? Attachments { get; init; }
+    [JsonPropertyName("ark_data")] public JsonElement ArkData { get; init; }
+    [JsonPropertyName("msg_elements")] public IReadOnlyList<QQIncomingMessageElement>? MessageElements { get; init; }
 }
 
 internal sealed record QQMessageReference([property: JsonPropertyName("message_id")] string? MessageId);

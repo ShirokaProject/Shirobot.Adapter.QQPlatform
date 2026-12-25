@@ -192,6 +192,16 @@ internal sealed class QQIncomingMessageContext : IDisposable
         EmojiSegment emoji => new JsonObject { ["type"] = "emoji", ["id"] = emoji.Id, ["name"] = emoji.Name },
         MentionSegment mention => new JsonObject { ["type"] = "mention", ["id"] = mention.UserId, ["name"] = mention.DisplayName },
         MentionAllSegment => new JsonObject { ["type"] = "mention_all" },
+        RawSegment { Platform: QQEventTranslator.Platform, Payload: QIncomingLightApp app } raw => new JsonObject
+        {
+            ["type"] = "raw", ["platform"] = raw.Platform, ["kind"] = raw.Kind,
+            ["payload"] = JsonNode.Parse(app.JsonPayload)
+        },
+        RawSegment { Platform: QQEventTranslator.Platform, Payload: JsonElement payload } raw => new JsonObject
+        {
+            ["type"] = "raw", ["platform"] = raw.Platform, ["kind"] = raw.Kind,
+            ["payload"] = JsonNode.Parse(payload.GetRawText())
+        },
         _ => new JsonObject { ["type"] = segment.GetType().Name }
     };
 

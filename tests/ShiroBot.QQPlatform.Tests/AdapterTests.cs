@@ -40,6 +40,38 @@ public sealed class AdapterTests
     }
 
     [Fact]
+    public void TranslatesIncomingMiniAppAndPreservesJumpUrl()
+    {
+        using var json = JsonDocument.Parse("""
+            {"id":"card-1","group_openid":"group-1","author":{"member_openid":"member-1"},
+             "message_type":3,"ark_data":{"ark_type":"miniapp","fields":{
+               "source":"哔哩哔哩","jump_url":"https://b23.tv/example","preview":"https://qq.ugcimg.cn/cover"}}}
+            """);
+        var message = Assert.IsType<MessageEvent>(QQEventTranslator.Translate(
+            new GatewayPayload(0, json.RootElement, 1, "GROUP_MESSAGE_CREATE", null), "bot-1"));
+        var segment = Assert.IsType<RawSegment>(Assert.Single(message.Segments));
+        var app = Assert.IsType<QIncomingLightApp>(segment.Payload);
+        using var payload = JsonDocument.Parse(app.JsonPayload);
+        Assert.Equal("https://b23.tv/example",
+            payload.RootElement.GetProperty("fields").GetProperty("jump_url").GetString());
+    }
+
+    [Fact]
+    public void DoesNotTurnMiniAppPreviewIntoJumpUrl()
+    {
+        using var json = JsonDocument.Parse("""
+            {"id":"card-2","author":{"user_openid":"user-1"},"message_type":3,
+             "ark_data":{"ark_type":"miniapp","fields":{"preview":"https://qq.ugcimg.cn/cover"}}}
+            """);
+        var message = Assert.IsType<MessageEvent>(QQEventTranslator.Translate(
+            new GatewayPayload(0, json.RootElement, 1, "C2C_MESSAGE_CREATE", null), "bot-1"));
+        var segment = Assert.IsType<RawSegment>(Assert.Single(message.Segments));
+        var app = Assert.IsType<QIncomingLightApp>(segment.Payload);
+        using var payload = JsonDocument.Parse(app.JsonPayload);
+        Assert.False(payload.RootElement.GetProperty("fields").TryGetProperty("jump_url", out _));
+    }
+
+    [Fact]
     public async Task GroupAtContentProducesMentionEmojiAndRoutableCommandText()
     {
         var data = JsonDocument.Parse("""{"id":"message-2","group_openid":"group-1","author":{"member_openid":"member-1"},"content":"<@!12345678901234567890> #ping<faceType=1,faceId=\"264\",ext=\"eyJ0ZXh0Ijoi5o2C6IS4In0=\">"}""").RootElement;

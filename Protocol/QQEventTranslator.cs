@@ -117,9 +117,17 @@ internal static class QQEventTranslator
                 .GroupBy(mention => mention.Id!, StringComparer.Ordinal)
                 .ToDictionary(group => group.Key, group => group.First().Username!, StringComparer.Ordinal);
             if (QQForwardMapper.TryMap(message) is { } forward)
+            {
                 segments.Add(forward);
+            }
             else
+            {
                 segments.AddRange(QQContentParser.Parse(message.Content, mentionNames));
+                if (QQIncomingArkMapper.ToSegment(message.ArkData) is { } card)
+                    segments.Add(card);
+                if (message.MessageType != QQIncomingArkMapper.QuoteMessageType)
+                    segments.AddRange(QQIncomingArkMapper.FromElements(message.MessageElements, includeQuoted: false));
+            }
             var selfMentionIds = new HashSet<string>(StringComparer.Ordinal);
             var mentionsBot = type == "GROUP_AT_MESSAGE_CREATE";
             if (!string.IsNullOrWhiteSpace(selfId))
