@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.5.2] - 2026-12-25
+
+### Added
+
+- 将群聊及单聊收到的 `ark_data` / `miniapp` 卡片映射为 `RawSegment` 并保留完整 JSON（#3）。
+
+### Fixed
+
+- 将官方接口返回的 `http://*.qlogo.cn` 头像 URL 统一升级为 HTTPS（#2）。
+
+## [0.5.1] - 2026-12-15
+
+### Added
+
+- 映射入站合并转发消息。
+
 ## [0.5.0] - 2026-11-17
 
 ### Added

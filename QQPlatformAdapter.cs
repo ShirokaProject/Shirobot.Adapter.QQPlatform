@@ -24,7 +24,7 @@ namespace ShiroBot.Adapter.QQPlatform;
 ///     Composition root for the QQ official adapter. Owns lifecycle and wiring only; gateway dispatch,
 ///     group names and user mapping live in their own components.
 /// </summary>
-[BotAdapter("qq-official", Name = "QQPlatformAdapter", Version = "0.5.1",
+[BotAdapter("qq-official", Name = "QQPlatformAdapter", Version = "0.5.2",
     Description = "QQ Official Bot OpenAPI adapter", Author = "ShirokaProject",
     Protocol = "qq-official", IsSingleFile = true)]
 public sealed class QQPlatformAdapter : IBotAdapter, IConfigurableAdapter, IConfigurableComponent<QQPlatformConfig>
